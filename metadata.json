@@ -1,0 +1,6 @@
+{
+  "name": "TBH: Task Bar Hero - Rune Tracker",
+  "description": "Interactive progression guide, real-time stat calculator, and sequential path optimizer for TBH: Task Bar Hero.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

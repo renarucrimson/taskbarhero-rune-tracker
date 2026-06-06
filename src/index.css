@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --canvas: #F4F6FA;
+    --surface: #FFFFFF;
+    --text-primary: #1A1D2E;
+    --text-muted: #5C6479;
+    --accent: #0D9488;
+    --progression: #7C3AED;
+    --border-color: #E2E7F0;
+  }
+  :root.dark {
+    --canvas: #0D0F1A;
+    --surface: #16192B;
+    --text-primary: #E2E7F5;
+    --text-muted: #8F9BB3;
+    --accent: #2DD4BF;
+    --progression: #A78BFA;
+    --border-color: #22263F;
+  }
+}
+
+@layer utilities {
+  .scroller-hidden::-webkit-scrollbar {
+    display: none;
+  }
+  .scroller-hidden {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 20px;
+  }
+}
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-primary: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-progression: var(--progression);
+  --color-line: var(--border-color);
+}
+
+@layer base {
+  body {
+    background-color: var(--canvas);
+    color: var(--text-primary);
+    transition: background-color 0.3s, color 0.3s;
+  }
+}
